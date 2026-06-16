@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${book.name}">Book Details</title>
+    <link rel="stylesheet" th:href="@{/css/base.css}" />
+    <link rel="stylesheet" th:href="@{/css/book_details.css}" />
+</head>
+<body>
+<div th:replace="~{fragments/layout :: navbar}"></div>
+
+<div class="details-container">
+    <h2 th:text="${book.name}">Book Name</h2>
+    <h3 th:text="${book.author}">Author</h3>
+
+    <hr/>
+
+    <p><strong th:text="#{book.genre}">Genre</strong>: <span th:text="${book.genre}">-</span></p>
+    <p><strong th:text="#{book.ageGroup}">Age Group</strong>: <span th:text="${book.ageGroup}">-</span></p>
+    <p><strong th:text="#{book.price}">Price</strong>: <span th:text="${book.price} + '$'">0.00$</span></p>
+    <p><strong th:text="#{book.publicDate}">Publication Date</strong>: <span th:text="${book.publicationDate}">-</span></p>
+    <p><strong th:text="#{book.pages}">Pages</strong>: <span th:text="${book.pages}">-</span></p>
+    <p><strong th:text="#{book.language}">Language</strong>: <span th:text="${book.language}">-</span></p>
+
+    <p><strong th:text="#{book.characteristics}">Characteristics</strong>:</p>
+    <blockquote th:if="${book.characteristics != null && !book.characteristics.isEmpty()}" th:text="${book.characteristics}">Characteristics text</blockquote>
+    <blockquote th:if="${book.characteristics == null || book.characteristics.isEmpty()}" th:text="#{book.characteristics.empty}">No characteristics</blockquote>
+
+    <p><strong th:text="#{book.description}">Description</strong>:</p>
+    <blockquote th:if="${book.description != null && !book.description.isEmpty()}" th:text="${book.description}">Description text</blockquote>
+    <blockquote th:if="${book.description == null || book.description.isEmpty()}" th:text="#{book.description.empty}">No description</blockquote>
+
+    <hr/>
+
+    <div class="actions">
+        <a class="btn-edit" th:href="@{/books/{name}/edit(name=${book.name})}" th:text="#{common.form.edit}">Edit</a>
+
+        <form th:action="@{/books/{name}/delete(name=${book.name})}" method="post" style="display:inline;"
+              th:onsubmit="|return confirm('#{book.delete.confirm}');|">
+            <button type="submit" class="btn-delete" th:text="#{common.form.delete}">Delete</button>
+        </form>
+    </div>
+</div>
+</body>
+</html>

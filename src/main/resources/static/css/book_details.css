@@ -1,0 +1,31 @@
+.details-container {
+    margin: 50px;
+    border: 2px solid;
+    border-radius: 7px;
+}
+
+h2, h3, p {
+    margin: 15px;
+}
+
+.actions {
+    display: flex;
+    width: fit-content;
+    gap: 30px;
+    margin: 15px auto;
+}
+
+.btn-edit, .btn-delete {
+    display: block;
+    border: 1px solid black;
+    padding: 5px 30px;
+    text-decoration: none;
+    color: var(--text-color);
+    background-color: rgb(255 241 206);
+}
+
+.btn-delete {
+    font-family: "Times New Roman", serif;
+    font-size: 1em;
+    height: stretch;
+}

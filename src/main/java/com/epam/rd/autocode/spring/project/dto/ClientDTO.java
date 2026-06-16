@@ -1,5 +1,20 @@
 package com.epam.rd.autocode.spring.project.dto;
 
-public class ClientDTO{
-    // TODO Place your code here
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+
+import java.math.BigDecimal;
+
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
+public class ClientDTO {
+
+    private String email;
+    private String password;
+    private String name;
+    private BigDecimal balance;
 }

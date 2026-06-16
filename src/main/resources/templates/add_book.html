@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title th:text="#{book.title.add}">Add Book</title>
+    <link rel="stylesheet" th:href="@{/css/base.css}" />
+    <link rel="stylesheet" th:href="@{/css/form.css}" />
+</head>
+<body>
+<div th:replace="~{fragments/layout :: navbar}"></div>
+
+<form th:action="@{/books/add}" th:object="${book}" method="post">
+    <label for="name" th:text="#{book.name}">Book Name</label>
+    <input id="name" th:field="*{name}" type="text" required />
+
+    <label for="genre" th:text="#{book.genre}">Genre</label>
+    <input id="genre" th:field="*{genre}" type="text" required />
+
+    <label for="age_group" th:text="#{book.ageGroup}">Age Group</label>
+    <select id="age_group" th:field="*{ageGroup}">
+        <option value="" disabled selected th:text="#{common.form.select}">Select an option...</option>
+        <option value="CHILD" th:text="#{book.ageGroup.child}">Child</option>
+        <option value="TEEN" th:text="#{book.ageGroup.teen}">Teen</option>
+        <option value="ADULT" th:text="#{book.ageGroup.adult}">Adult</option>
+        <option value="OTHER" th:text="#{common.other}">Other</option>
+    </select>
+
+    <label for="price" th:text="#{book.price}">Price</label>
+    <input id="price" th:field="*{price}" type="number" step="0.01" min="0" required />
+
+    <label for="public_date" th:text="#{book.publicDate}">Publication Date</label>
+    <input id="public_date" th:field="*{publicationDate}" type="date" required />
+
+    <label for="author" th:text="#{book.author}">Author</label>
+    <input id="author" th:field="*{author}" type="text" required />
+
+    <label for="pages" th:text="#{book.pages}">Pages</label>
+    <input id="pages" th:field="*{pages}" type="number" required />
+
+    <label for="characteristics" th:text="#{book.characteristics}">Characteristics</label>
+    <textarea id="characteristics" th:field="*{characteristics}"></textarea>
+
+    <label for="description" th:text="#{book.description}">Description</label>
+    <textarea id="description" th:field="*{description}"></textarea>
+
+    <label for="language" th:text="#{book.language}">Language</label>
+    <select id="language" th:field="*{language}">
+        <option value="" disabled selected th:text="#{common.form.select}">Select an option...</option>
+        <option value="ENGLISH" th:text="#{book.language.en}">EN</option>
+        <option value="SPANISH" th:text="#{book.language.es}">ES</option>
+        <option value="FRENCH" th:text="#{book.language.fr}">FR</option>
+        <option value="GERMAN" th:text="#{book.language.ge}">GE</option>
+        <option value="JAPANESE" th:text="#{book.language.ja}">JA</option>
+        <option value="UKRAINIAN" th:text="#{book.language.ua}">UA</option>
+        <option value="OTHER" th:text="#{common.other}">Other</option>
+    </select>
+
+    <button type="submit" th:text="#{common.form.submit}">Submit</button>
+</form>
+</body>
+</html>

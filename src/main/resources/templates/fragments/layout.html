@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head></head>
+<body>
+<header th:fragment="navbar">
+    <nav>
+        <div>
+            <a th:href="@{/books}" th:text="#{book.title.all}"></a>
+        </div>
+
+        <div class="lang-switcher">
+            <a th:href="@{${#currentURI}(lang='en')}" th:text="#{common.lang.en}">EN</a> |
+            <a th:href="@{${#currentURI}(lang='ua')}" th:text="#{common.lang.ua}">UA</a>
+        </div>
+    </nav>
+
+    <hr />
+</header>
+</body>
+</html>

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title th:text="#{book.title.all}">All Books</title>
+    <link rel="stylesheet" th:href="@{/css/base.css}" />
+    <link rel="stylesheet" th:href="@{/css/all_books.css}" />
+</head>
+<body>
+<div th:replace="~{fragments/layout :: navbar}"></div>
+
+<h2 th:text="#{book.header.all}">All Books</h2>
+<a class="add-book-btn" th:href="@{/books/add}" th:text="#{book.add}">Add New Book</a>
+
+<ul>
+    <li th:each="book: ${books}">
+        <a class="book-container" th:href="@{/books/{name}(name=${book.getName()})}">
+            <p><span th:text="#{book.name.short}">Name</span>: <span th:text="${book.name}">-</span></p>
+            <p><span th:text="#{book.author}">Author</span>: <span th:text="${book.author}">-</span></p>
+            <p><span th:text="#{book.genre}">Genre</span>: <span th:text="${book.genre}">-</span></p>
+            <p><span th:text="#{book.price}">Price</span>: <span th:text="${book.price} + '$'">0.00$</span></p>
+        </a>
+    </li>
+</ul>
+</body>
+</html>

@@ -1,0 +1,39 @@
+h2 {
+    width: fit-content;
+    margin: 20px auto;
+}
+
+ul {
+    list-style-type: none;
+    width: 80%;
+    min-width: 350px;
+    padding: 0;
+    margin: auto;
+}
+
+li {
+    padding: 20px;
+    margin: 10px;
+    border: 2px solid var(--text-color);
+    border-radius: 7px;
+}
+
+.book-container, .add-book-btn {
+    text-decoration: none;
+    color: var(--text-color);
+}
+
+.book-container p {
+    margin: 7px 0;
+}
+
+.add-book-btn {
+    width: fit-content;
+    margin: 20px auto;
+    display: block;
+    border: 1px solid black;
+    padding: 10px 40px;
+    text-decoration: none;
+    color: var(--text-color);
+    background-color: rgb(255 241 206);
+}
