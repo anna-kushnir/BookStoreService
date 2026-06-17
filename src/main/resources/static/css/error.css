@@ -1,0 +1,22 @@
+.error-container {
+    text-align: center;
+    margin-top: 100px;
+}
+.error-code {
+    font-size: 72px;
+    color: #e74c3c;
+    margin: 0;
+}
+.error-text {
+    font-size: 24px;
+    color: #34495c;
+}
+.btn-home {
+    margin-top: 20px;
+    display: inline-block;
+    border: 1px solid black;
+    padding: 5px 30px;
+    text-decoration: none;
+    color: var(--text-color);
+    background-color: rgb(255 241 206);
+}

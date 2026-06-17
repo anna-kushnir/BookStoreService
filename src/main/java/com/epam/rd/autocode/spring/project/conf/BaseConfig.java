@@ -1,5 +1,9 @@
 package com.epam.rd.autocode.spring.project.conf;
 
+import com.epam.rd.autocode.spring.project.dto.BookItemDTO;
+import com.epam.rd.autocode.spring.project.dto.OrderDTO;
+import com.epam.rd.autocode.spring.project.model.BookItem;
+import com.epam.rd.autocode.spring.project.model.Order;
 import org.modelmapper.ModelMapper;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -17,7 +21,33 @@ public class BaseConfig implements WebMvcConfigurer {
 
     @Bean
     public ModelMapper modelMapper(){
-        return new ModelMapper();
+        ModelMapper modelMapper = new ModelMapper();
+
+        modelMapper.getConfiguration()
+                .setFieldMatchingEnabled(true)
+                .setAmbiguityIgnored(true);
+
+        modelMapper.createTypeMap(Order.class, OrderDTO.class).addMappings(mapper -> {
+            mapper.map(src -> src.getClient().getEmail(), OrderDTO::setClientEmail);
+            mapper.map(src -> src.getEmployee().getEmail(), OrderDTO::setEmployeeEmail);
+        });
+
+        modelMapper.emptyTypeMap(OrderDTO.class, Order.class).addMappings(mapper -> {
+            mapper.skip(Order::setClient);
+            mapper.skip(Order::setEmployee);
+            mapper.skip(Order::setBookItems);
+        }).implicitMappings();
+
+        modelMapper.createTypeMap(BookItem.class, BookItemDTO.class).addMappings(mapper -> {
+            mapper.map(src -> src.getBook().getName(), BookItemDTO::setBookName);
+        });
+
+        modelMapper.emptyTypeMap(BookItemDTO.class, BookItem.class).addMappings(mapper -> {
+            mapper.skip(BookItem::setBook);
+            mapper.skip(BookItem::setOrder);
+        }).implicitMappings();
+
+        return modelMapper;
     }
 
     @Bean

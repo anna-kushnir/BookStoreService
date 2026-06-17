@@ -17,4 +17,5 @@ nav {
 button {
     font-family: "Times New Roman", serif;
     font-size: 1em;
+    cursor: pointer;
 }
