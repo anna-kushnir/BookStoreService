@@ -26,14 +26,14 @@
     <label for="balance" th:text="#{client.balance}">Balance</label>
     <input id="balance" th:field="*{balance}" type="number" step="0.01" min="0" required />
 
-    <button class="submit-btn" type="submit" th:text="#{common.form.submit}">Submit</button>
+    <button type="submit" class="btn submit-btn" th:text="#{common.form.submit}">Submit</button>
 </form>
 
 <form sec:authorize="hasRole('CUSTOMER')"
       th:action="@{/clients/{email}/delete(email=${client.email})}" method="post"
       class="delete-profile-form"
       th:onsubmit="|return confirm('#{client.delete.confirm}');|">
-    <button type="submit" class="btn-delete" th:text="#{client.btn.delete}">Delete Profile</button>
+    <button type="submit" class="btn btn-danger btn-delete" th:text="#{client.btn.delete}">Delete Profile</button>
 </form>
 
 <div class="client-info-container" sec:authorize="hasRole('EMPLOYEE')">
@@ -51,15 +51,15 @@
     <form th:unless="${isBlocked}" th:action="@{/clients/{email}/block(email=${client.email})}" method="post"
           class="block-client-form"
           th:onsubmit="|return confirm('#{client.block.confirm}');|">
-        <button type="submit" class="btn-block-client" th:text="#{client.btn.block}">Block Client</button>
+        <button type="submit" class="btn btn-danger" th:text="#{client.btn.block}">Block Client</button>
     </form>
     <form th:if="${isBlocked}" th:action="@{/clients/{email}/unblock(email=${client.email})}" method="post"
           class="block-client-form"
           th:onsubmit="|return confirm('#{client.unblock.confirm}');|">
-        <button type="submit" class="btn-unblock-client" th:text="#{client.btn.unblock}">Unblock Client</button>
+        <button type="submit" class="btn btn-safe" th:text="#{client.btn.unblock}">Unblock Client</button>
     </form>
 
-    <a class="submit-btn" th:href="@{/clients}" th:text="#{client.btn.backToClients}">Back to Clients</a>
+    <a class="btn btn-base submit-btn" th:href="@{/clients}" th:text="#{client.btn.backToClients}">Back to Clients</a>
 </div>
 </body>
 </html>

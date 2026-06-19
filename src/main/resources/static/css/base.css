@@ -1,6 +1,7 @@
 :root {
     --background-color: rgb(255, 253, 248);
     --text-color: rgb(77, 77, 0);
+    --btn-background-color: rgb(255 241 206);
 }
 
 body {
@@ -26,12 +27,6 @@ nav {
     justify-content: end;
 }
 
-button {
-    font-family: "Times New Roman", serif;
-    font-size: 1em;
-    cursor: pointer;
-}
-
 .alert {
     width: fit-content;
     margin: 20px auto;
@@ -46,4 +41,30 @@ button {
 
 .bottom-text {
     text-align: center;
+}
+
+.btn {
+    display: block;
+    text-align: center;
+    font-family: "Times New Roman", serif;
+    font-size: 1em;
+    padding: 10px 30px;
+    border: 1px solid black;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.btn-base {
+    color: var(--text-color);
+    background-color: var(--btn-background-color);
+}
+
+.btn-danger {
+    color: darkred;
+    background-color: #ffc0c0;
+}
+
+.btn-safe {
+    color: darkgreen;
+    background-color: lightgreen;
 }

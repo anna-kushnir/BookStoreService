@@ -3,9 +3,58 @@
 <head>
     <meta charset="UTF-8">
     <title th:text="#{client.title.basket}">Basket</title>
+    <link rel="stylesheet" th:href="@{/css/base.css}" />
+    <link rel="stylesheet" th:href="@{/css/lists.css}" />
+    <link rel="stylesheet" th:href="@{/css/basket.css}" />
 </head>
 <body>
 <div th:replace="~{fragments/layout :: navbar}"></div>
 
+<h2 th:unless="${basketItems.isEmpty()}" th:text="#{client.title.basket}">Basket</h2>
+<h2 th:if="${basketItems.isEmpty()}" th:text="#{client.title.basket.empty}">Basket is empty</h2>
+
+<div th:if="${param.error}" class="alert alert-danger" role="alert"
+     th:text="#{client.basket.error}"></div>
+
+<ul>
+    <li th:each="item: ${basketItems}">
+        <a class="item-container" th:href="@{/books/{name}(name=${item.bookName})}">
+            <p><span th:text="#{book.name.short}">Name</span>: <span th:text="${item.bookName}">-</span></p>
+            <p><span th:text="#{book.quantity}">Quantity</span>: <span th:text="${item.quantity}">-</span></p>
+        </a>
+        <div class="actions-container">
+            <form th:action="@{/clients/{email}/basket/changeQuantity(email=${clientEmail})}"
+                  method="post"
+                  onsubmit="return handleEditQuantity(this);">
+                <input type="hidden" name="bookName" th:value="${item.bookName}"/>
+                <input type="hidden" name="quantity" id="hiddenQuantity"/>
+                <button type="submit" class="btn btn-base" th:text="#{client.btn.changeQuantity}">Change Quantity</button>
+            </form>
+
+            <form th:action="@{/clients/{email}/basket/remove(email=${clientEmail})}" method="post">
+                <input type="hidden" name="bookName" th:value="${item.bookName}"/>
+                <button type="submit" class="btn btn-danger" th:text="#{client.btn.removeFromBasket}">Remove from Basket</button>
+            </form>
+        </div>
+    </li>
+</ul>
+
+<script th:inline="javascript">
+    function handleEditQuantity(form) {
+        let quantityInput = prompt([[#{book.editQuantity.prompt}]]);
+        if (quantityInput === null) {
+            return false;
+        }
+
+        let quantity = parseInt(quantityInput.trim());
+        if (isNaN(quantity) || quantity <= 0) {
+            alert([[#{book.addToBasket.error}]]);
+            return false;
+        }
+
+        form.querySelector('#hiddenQuantity').value = quantity;
+        return true;
+    }
+</script>
 </body>
 </html>

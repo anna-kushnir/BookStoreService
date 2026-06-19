@@ -1,0 +1,7 @@
+.actions-container {
+    gap: 10px;
+    justify-self: end;
+    display: flex;
+    flex-direction: column;
+    align-items: end;
+}

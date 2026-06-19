@@ -73,6 +73,18 @@ public class ClientController {
         return "redirect:/clients/" + email + "/basket";
     }
 
+    @PostMapping("/{email}/basket/changeQuantity")
+    @PreAuthorize("#email == authentication.name")
+    public String changeQuantityInBasket(@PathVariable String email,
+                              @RequestParam String bookName,
+                              @RequestParam Integer quantity) {
+        if (clientService.isClientBlocked(email)) {
+            return "redirect:/books?blockedError";
+        }
+        basketService.changeQuantityInBasket(email, bookName, quantity);
+        return "redirect:/clients/" + email + "/basket";
+    }
+
     @PostMapping("/{email}/basket/remove")
     @PreAuthorize("#email == authentication.name")
     public String removeFromBasket(@PathVariable String email,

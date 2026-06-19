@@ -21,7 +21,7 @@ li {
     border-radius: 7px;
 }
 
-.item-container, .add-item-btn {
+.item-container {
     text-decoration: none;
     color: var(--text-color);
 }
@@ -30,15 +30,14 @@ li {
     margin: 7px 0;
 }
 
+.employee-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+}
+
 .add-item-btn {
     width: fit-content;
     margin: 20px auto;
-    display: block;
-    border: 1px solid black;
-    padding: 10px 40px;
-    text-decoration: none;
-    color: var(--text-color);
-    background-color: rgb(255 241 206);
 }
 
 .delete-employee-form {
@@ -47,8 +46,5 @@ li {
 
 .btn-delete {
     width: min-content;
-    background-color: #ffa0a0;
-    color: #3b0202;
     margin: 0;
-    padding: 5px 30px;
 }

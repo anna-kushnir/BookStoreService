@@ -38,6 +38,23 @@ public class BasketServiceImpl implements BasketService {
     }
 
     @Override
+    public void changeQuantityInBasket(String clientEmail, String bookName, Integer quantity) {
+        bookRepository.findByName(bookName)
+                .orElseThrow(() -> new NotFoundException("Book with name '" + bookName + "' not found"));
+
+        List<BookItemDTO> basket = storage.computeIfAbsent(clientEmail, k -> new ArrayList<>());
+
+        for (BookItemDTO item : basket) {
+            if (item.getBookName().equals(bookName)) {
+                item.setQuantity(quantity);
+                return;
+            }
+        }
+
+        basket.add(new BookItemDTO(bookName, quantity));
+    }
+
+    @Override
     public void removeBookFromBasket(String clientEmail, String bookName) {
         List<BookItemDTO> basket = storage.get(clientEmail);
         if (basket != null) {
