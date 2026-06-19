@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <title th:text="#{book.title.add}">Add Book</title>
@@ -8,6 +8,8 @@
 </head>
 <body>
 <div th:replace="~{fragments/layout :: navbar}"></div>
+
+<h2 class="form-header" th:text="#{book.header.create}">Create New Book</h2>
 
 <form th:action="@{/books/add}" th:object="${book}" method="post">
     <label for="name" th:text="#{book.name}">Book Name</label>
@@ -55,7 +57,7 @@
         <option value="OTHER" th:text="#{common.other}">Other</option>
     </select>
 
-    <button type="submit" th:text="#{common.form.submit}">Submit</button>
+    <button class="submit-btn" type="submit" th:text="#{common.form.submit}">Submit</button>
 </form>
 </body>
 </html>

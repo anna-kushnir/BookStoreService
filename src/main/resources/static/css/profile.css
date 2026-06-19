@@ -1,0 +1,49 @@
+h2 {
+    width: fit-content;
+    margin: 40px auto;
+}
+
+.delete-profile-form, .block-client-form {
+    width: fit-content;
+    margin: 40px auto;
+    grid-template-columns: auto;
+}
+
+.block-client-form {
+    margin: 20px auto;
+    grid-column: 1/3;
+}
+
+.btn-delete {
+    width: fit-content;
+    background-color: #ffa0a0;
+    color: #3b0202;
+    margin: 0;
+    padding: 5px 30px;
+}
+
+.btn-block-client {
+    color: darkred;
+    background-color: #ffc0c0;
+}
+.btn-unblock-client {
+    color: darkgreen;
+    background-color: lightgreen;
+}
+
+.client-info-container {
+    display: grid;
+    grid-template-columns: auto auto;
+    gap: 5px 20px;
+}
+
+.s1 {
+    text-align: right;
+}
+
+.is-blocked {
+    margin: 20px 0;
+    text-align: center;
+    grid-column: 1/3;
+    color: darkred;
+}

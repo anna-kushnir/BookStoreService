@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="#{employee.title.all}">All Employees</title>
+    <link rel="stylesheet" th:href="@{/css/base.css}" />
+    <link rel="stylesheet" th:href="@{/css/lists.css}" />
+</head>
+<body>
+<div th:replace="~{fragments/layout :: navbar}"></div>
+
+<h2 th:text="#{employee.title.all}">All Employees</h2>
+<a class="add-item-btn" th:href="@{/employees/add}" th:text="#{employee.btn.add}">Add New Employee</a>
+
+<div th:if="${param.denied}" class="alert alert-danger" role="alert"
+     th:text="#{employee.deleteAdmin.error}"></div>
+
+<ul>
+    <li th:each="employee: ${employees}">
+        <div class="item-container">
+            <p><span th:text="#{common.login.email}">Email</span>: <span th:text="${employee.email}">-</span></p>
+            <p><span th:text="#{employee.name}">Name</span>: <span th:text="${employee.name}">-</span></p>
+            <p><span th:text="#{employee.phone}">Phone</span>: <span th:text="${employee.phone}">-</span></p>
+            <p><span th:text="#{employee.birthDate}">Birth Date</span>: <span th:text="${employee.birthDate}">-</span></p>
+        </div>
+
+        <form th:action="@{/employees/{email}/delete(email=${employee.email})}" method="post"
+              class="delete-employee-form"
+              th:onsubmit="|return confirm('#{employee.delete.confirm}');|">
+            <button type="submit" class="btn-delete" th:text="#{employee.btn.delete}">Delete Employee Profile</button>
+        </form>
+    </li>
+</ul>
+</body>
+</html>

@@ -1,11 +1,37 @@
 <!DOCTYPE html>
-<html>
-<head></head>
+<html lang="en" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head><title></title></head>
 <body>
 <header th:fragment="navbar">
     <nav>
-        <div>
+        <div sec:authorize="hasAnyRole('EMPLOYEE', 'CUSTOMER')" class="menu">
             <a th:href="@{/books}" th:text="#{book.title.all}"></a>
+            |
+            <a sec:authorize="hasRole('CUSTOMER')"
+               th:href="@{/clients/{email}/basket(email=${#authentication.name})}"
+               th:text="#{client.title.basket}"></a>
+            <span sec:authorize="hasRole('CUSTOMER')">|</span>
+
+            <a sec:authorize="hasRole('EMPLOYEE')"
+               th:href="@{/clients}"
+               th:text="#{client.title.all}"></a>
+            <a sec:authorize="hasRole('CUSTOMER')"
+               th:href="@{/orders/client/{email}(email=${#authentication.name})}"
+               th:text="#{client.title.orders}"></a>
+            |
+            <a sec:authorize="${#authentication.name == 'john.doe@email.com'}"
+               th:href="@{/employees}"
+               th:text="#{employee.title.all}"></a>
+            <span sec:authorize="${#authentication.name == 'john.doe@email.com'}">|</span>
+
+            <a sec:authorize="hasRole('CUSTOMER')"
+               th:href="@{/clients/{email}(email=${#authentication.name})}"
+               th:text="#{client.title.profile.short}"></a>
+            <a sec:authorize="hasRole('EMPLOYEE')"
+               th:href="@{/employees/{email}(email=${#authentication.name})}"
+               th:text="#{employee.title.profile}"></a>
+            |
+            <a th:href="@{/logout}" th:text="#{common.title.logout}"></a>
         </div>
 
         <div class="lang-switcher">

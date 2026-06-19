@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="#{employee.title.profile}">Employee Profile</title>
+    <link rel="stylesheet" th:href="@{/css/base.css}" />
+    <link rel="stylesheet" th:href="@{/css/form.css}" />
+    <link rel="stylesheet" th:href="@{/css/profile.css}" />
+</head>
+<body>
+<div th:replace="~{fragments/layout :: navbar}"></div>
+
+<h2 th:text="#{employee.title.profile}">Employee Profile</h2>
+
+<form th:action="@{/employees/{email}/edit(email=${employee.email})}"
+      th:object="${employee}" method="post">
+    <label for="email" th:text="#{common.login.email}">Email</label>
+    <input id="email" th:field="*{email}" type="text" readonly />
+
+    <label for="name" th:text="#{employee.name}">Name</label>
+    <input id="name" th:field="*{name}" type="text" required />
+
+    <label for="phone" th:text="#{employee.phone}">Phone</label>
+    <input id="phone" th:field="*{phone}" type="tel" />
+
+    <label for="birth_date" th:text="#{employee.birthDate}">Birth Date</label>
+    <input id="birth_date" th:field="*{birthDate}" type="date" />
+
+    <button class="submit-btn" type="submit" th:text="#{common.form.submit}">Submit</button>
+</form>
+</body>
+</html>

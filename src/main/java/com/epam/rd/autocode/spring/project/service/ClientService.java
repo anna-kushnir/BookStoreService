@@ -15,4 +15,10 @@ public interface ClientService {
     void deleteClientByEmail(String email);
 
     ClientDTO addClient(ClientDTO client);
+
+    void blockClientByEmail(String email);
+
+    void unblockClientByEmail(String email);
+
+    boolean isClientBlocked(String email);
 }

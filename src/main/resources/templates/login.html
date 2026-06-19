@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="#{common.title.login}">Login Page</title>
+    <link rel="stylesheet" th:href="@{/css/base.css}" />
+    <link rel="stylesheet" th:href="@{/css/form.css}" />
+</head>
+<body>
+<div th:replace="~{fragments/layout :: navbar}"></div>
+
+<h2 class="form-header" th:text="#{common.login.authorization}">Authorization</h2>
+
+<div th:if="${param.success}" class="alert alert-success" role="alert"
+     th:text="#{common.login.signUp.success}"></div>
+<div th:if="${param.error}" class="alert alert-danger" role="alert"
+     th:text="#{common.login.signIn.error}"></div>
+
+<form th:action="@{/login}" method="post">
+    <label for="username" th:text="#{common.login.email}">Email</label>
+    <input id="username" name="username" type="email" required placeholder="name@example.com" />
+
+    <label for="password" th:text="#{common.login.password}">Password</label>
+    <input id="password" name="password" type="password" required placeholder="********" />
+
+    <button class="submit-btn" type="submit" th:text="#{common.login.signIn}">Sign in</button>
+</form>
+
+<div class="bottom-text">
+    <span th:text="#{common.login.account.absent}">Don't have account?</span>
+    <a th:href="@{/register}" th:text="#{common.login.signUp}">Sign up</a>
+</div>
+</body>
+</html>

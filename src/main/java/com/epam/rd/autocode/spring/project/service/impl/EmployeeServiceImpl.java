@@ -1,6 +1,7 @@
 package com.epam.rd.autocode.spring.project.service.impl;
 
 import com.epam.rd.autocode.spring.project.dto.EmployeeDTO;
+import com.epam.rd.autocode.spring.project.exception.AlreadyExistException;
 import com.epam.rd.autocode.spring.project.exception.NotFoundException;
 import com.epam.rd.autocode.spring.project.model.Employee;
 import com.epam.rd.autocode.spring.project.repo.EmployeeRepository;
@@ -38,7 +39,6 @@ public class EmployeeServiceImpl implements EmployeeService {
         Employee existingEmployee = employeeRepository.findByEmail(email)
                 .orElseThrow(() -> new NotFoundException("Employee with email '" + email + "' not found"));
 
-        existingEmployee.setPassword(employee.getPassword());
         existingEmployee.setName(employee.getName());
         existingEmployee.setBirthDate(employee.getBirthDate());
         existingEmployee.setPhone(employee.getPhone());
@@ -55,6 +55,9 @@ public class EmployeeServiceImpl implements EmployeeService {
 
     @Override
     public EmployeeDTO addEmployee(EmployeeDTO employee) {
+        if (employeeRepository.findByEmail(employee.getEmail()).isPresent()) {
+            throw new AlreadyExistException("Employee with email '" + employee.getEmail() + "' already exists");
+        }
         return modelMapper.map(employeeRepository.save(modelMapper.map(employee, Employee.class)), EmployeeDTO.class);
     }
 }

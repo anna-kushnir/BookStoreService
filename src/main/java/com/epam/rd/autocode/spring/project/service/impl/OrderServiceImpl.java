@@ -3,6 +3,7 @@ package com.epam.rd.autocode.spring.project.service.impl;
 import com.epam.rd.autocode.spring.project.dto.OrderDTO;
 import com.epam.rd.autocode.spring.project.exception.NotFoundException;
 import com.epam.rd.autocode.spring.project.model.BookItem;
+import com.epam.rd.autocode.spring.project.model.Employee;
 import com.epam.rd.autocode.spring.project.model.Order;
 import com.epam.rd.autocode.spring.project.repo.BookRepository;
 import com.epam.rd.autocode.spring.project.repo.ClientRepository;
@@ -68,5 +69,17 @@ public class OrderServiceImpl implements OrderService {
         }
 
         return modelMapper.map(orderRepository.save(order), OrderDTO.class);
+    }
+
+    @Override
+    public void confirmOrder(Long orderId, String employeeEmail) {
+        Order order = orderRepository.findById(orderId)
+                .orElseThrow(() -> new NotFoundException("Order with id '" + orderId + "' not found"));
+
+        Employee employee = employeeRepository.findByEmail(employeeEmail)
+                .orElseThrow(() -> new NotFoundException("Employee with email '" + orderId + "' not found"));
+
+        order.setEmployee(employee);
+        orderRepository.save(order);
     }
 }

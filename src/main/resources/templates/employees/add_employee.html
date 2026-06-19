@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="#{employee.title.add}">Add New Employee</title>
+    <link rel="stylesheet" th:href="@{/css/base.css}" />
+    <link rel="stylesheet" th:href="@{/css/form.css}" />
+</head>
+<body>
+<div th:replace="~{fragments/layout :: navbar}"></div>
+
+<h2 class="form-header" th:text="#{employee.header.add}">Add New Employee</h2>
+
+<div th:if="${param.alreadyExists}" class="alert alert-danger" role="alert"
+     th:text="#{employee.alreadyExists.error}"></div>
+
+<div th:if="${param.error}" class="alert alert-danger" role="alert"
+     th:text="#{common.login.signUp.error}"></div>
+
+<form th:action="@{/employees/add}" th:object="${employee}" method="post">
+    <label for="email" th:text="#{common.login.email}">Email</label>
+    <input id="email" th:field="*{email}" type="email" required placeholder="name@example.com" />
+
+    <label for="name" th:text="#{client.name}">Name</label>
+    <input id="name" th:field="*{name}" type="text" required placeholder="Harry Potter" />
+
+    <label for="password" th:text="#{common.login.password}">Password</label>
+    <input id="password" th:field="*{password}" type="password" required placeholder="********" />
+
+    <button class="submit-btn" type="submit" th:text="#{common.form.submit}">Submit</button>
+</form>
+</body>
+</html>

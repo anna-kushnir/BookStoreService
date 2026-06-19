@@ -1,20 +1,23 @@
 <!DOCTYPE html>
-<html>
+<html lang="en" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 <head>
     <meta charset="UTF-8">
     <title th:text="#{book.title.all}">All Books</title>
     <link rel="stylesheet" th:href="@{/css/base.css}" />
-    <link rel="stylesheet" th:href="@{/css/all_books.css}" />
+    <link rel="stylesheet" th:href="@{/css/lists.css}" />
 </head>
 <body>
 <div th:replace="~{fragments/layout :: navbar}"></div>
 
 <h2 th:text="#{book.header.all}">All Books</h2>
-<a class="add-book-btn" th:href="@{/books/add}" th:text="#{book.add}">Add New Book</a>
+<a sec:authorize="hasRole('EMPLOYEE')" class="add-item-btn" th:href="@{/books/add}" th:text="#{book.add}">Add New Book</a>
+
+<div th:if="${param.blockedError}" class="alert alert-danger" role="alert"
+     th:text="#{client.blocked.basket.error}"></div>
 
 <ul>
     <li th:each="book: ${books}">
-        <a class="book-container" th:href="@{/books/{name}(name=${book.getName()})}">
+        <a class="item-container" th:href="@{/books/{name}(name=${book.getName()})}">
             <p><span th:text="#{book.name.short}">Name</span>: <span th:text="${book.name}">-</span></p>
             <p><span th:text="#{book.author}">Author</span>: <span th:text="${book.author}">-</span></p>
             <p><span th:text="#{book.genre}">Genre</span>: <span th:text="${book.genre}">-</span></p>

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <title th:text="'Edit ' + ${book.name}">Edit Book</title>
@@ -9,7 +9,10 @@
 <body>
 <div th:replace="~{fragments/layout :: navbar}"></div>
 
-<form th:action="@{/books/{name}/edit(name=${book.name})}" th:object="${book}" method="post">
+<h2 class="form-header" th:text="#{book.header.edit}">Edit Book</h2>
+
+<form th:action="@{/books/{name}/edit(name=${book.name})}"
+      th:object="${book}" method="post">
     <label for="name" th:text="#{book.name}">Book Name</label>
     <input id="name" th:field="*{name}" type="text" readonly />
 
@@ -53,7 +56,7 @@
         <option value="OTHER" th:text="#{common.other}">Other</option>
     </select>
 
-    <button type="submit" th:text="#{common.form.submit}">Submit</button>
+    <button class="submit-btn" type="submit" th:text="#{common.form.submit}">Submit</button>
 </form>
 </body>
 </html>

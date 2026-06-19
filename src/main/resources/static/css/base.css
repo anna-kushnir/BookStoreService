@@ -10,12 +10,40 @@ body {
 
 nav {
     margin: 30px 50px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+}
+
+.menu, .lang-switcher {
     display: flex;
-    justify-content: space-between;
+    gap: 15px;
+}
+.menu {
+    grid-column: 1/2;
+}
+.lang-switcher {
+    grid-column: 2/3;
+    justify-content: end;
 }
 
 button {
     font-family: "Times New Roman", serif;
     font-size: 1em;
     cursor: pointer;
+}
+
+.alert {
+    width: fit-content;
+    margin: 20px auto;
+}
+
+.alert-success {
+    color: darkgreen;
+}
+.alert-danger {
+    color: darkred;
+}
+
+.bottom-text {
+    text-align: center;
 }

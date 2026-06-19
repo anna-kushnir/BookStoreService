@@ -2,7 +2,11 @@ package com.epam.rd.autocode.spring.project.controller;
 
 import com.epam.rd.autocode.spring.project.dto.BookDTO;
 import com.epam.rd.autocode.spring.project.service.BookService;
+import com.epam.rd.autocode.spring.project.service.ClientService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
@@ -13,46 +17,54 @@ import org.springframework.web.bind.annotation.*;
 public class BookController {
 
     private final BookService bookService;
+    private final ClientService clientService;
 
     @GetMapping
-    public String getBooks(Model model) {
+    public String getAllBooks(Model model) {
         model.addAttribute("books", bookService.getAllBooks());
-        return "all_books";
-    }
-
-    @GetMapping("/add")
-    public String addBookForm(Model model) {
-        model.addAttribute("book", new BookDTO());
-        return "add_book";
-    }
-
-    @PostMapping("/add")
-    public String processAddBook(@ModelAttribute("book") BookDTO bookDTO) {
-        bookService.addBook(bookDTO);
-        return "redirect:/books";
+        return "books/all_books";
     }
 
     @GetMapping("/{name}")
-    public String getBookByName(@PathVariable("name") String name, Model model) {
+    public String getBookByName(@PathVariable String name, Model model, @AuthenticationPrincipal UserDetails userDetails) {
         model.addAttribute("book", bookService.getBookByName(name));
-        return "book_details";
+        model.addAttribute("isBlocked", clientService.isClientBlocked(userDetails.getUsername()));
+        return "books/book_details";
     }
 
     @GetMapping("/{name}/edit")
-    public String editBookForm(@PathVariable("name") String name, Model model) {
+    @PreAuthorize("hasRole('EMPLOYEE')")
+    public String editBookForm(@PathVariable String name, Model model) {
         model.addAttribute("book", bookService.getBookByName(name));
-        return "edit_book";
+        return "books/edit_book";
     }
 
     @PostMapping("/{name}/edit")
-    public String processEditBook(@PathVariable("name") String name, @ModelAttribute("book") BookDTO bookDTO) {
+    @PreAuthorize("hasRole('EMPLOYEE')")
+    public String processEditBook(@PathVariable String name,
+                                  @ModelAttribute("book") BookDTO bookDTO) {
         bookService.updateBookByName(name, bookDTO);
         return "redirect:/books/" + name;
     }
 
     @PostMapping("/{name}/delete")
-    public String deleteBook(@PathVariable("name") String name) {
+    @PreAuthorize("hasRole('EMPLOYEE')")
+    public String deleteBook(@PathVariable String name) {
         bookService.deleteBookByName(name);
+        return "redirect:/books";
+    }
+
+    @GetMapping("/add")
+    @PreAuthorize("hasRole('EMPLOYEE')")
+    public String addBookForm(Model model) {
+        model.addAttribute("book", new BookDTO());
+        return "books/add_book";
+    }
+
+    @PostMapping("/add")
+    @PreAuthorize("hasRole('EMPLOYEE')")
+    public String processAddBook(@ModelAttribute("book") BookDTO bookDTO) {
+        bookService.addBook(bookDTO);
         return "redirect:/books";
     }
 }

@@ -11,4 +11,6 @@ public interface OrderService {
     List<OrderDTO> getOrdersByEmployee(String employeeEmail);
 
     OrderDTO addOrder(OrderDTO order);
+
+    void confirmOrder(Long orderId, String employeeEmail);
 }

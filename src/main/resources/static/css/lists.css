@@ -12,22 +12,25 @@ ul {
 }
 
 li {
+    display: grid;
+    grid-template-columns: 3fr 1fr;
+    align-items: center;
     padding: 20px;
     margin: 10px;
     border: 2px solid var(--text-color);
     border-radius: 7px;
 }
 
-.book-container, .add-book-btn {
+.item-container, .add-item-btn {
     text-decoration: none;
     color: var(--text-color);
 }
 
-.book-container p {
+.item-container p {
     margin: 7px 0;
 }
 
-.add-book-btn {
+.add-item-btn {
     width: fit-content;
     margin: 20px auto;
     display: block;
@@ -36,4 +39,16 @@ li {
     text-decoration: none;
     color: var(--text-color);
     background-color: rgb(255 241 206);
+}
+
+.delete-employee-form {
+    justify-self: end;
+}
+
+.btn-delete {
+    width: min-content;
+    background-color: #ffa0a0;
+    color: #3b0202;
+    margin: 0;
+    padding: 5px 30px;
 }

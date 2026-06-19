@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="en" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 <head>
     <meta charset="UTF-8">
     <title th:text="${book.name}">Book Details</title>
@@ -30,9 +30,18 @@
     <blockquote th:if="${book.description != null && !book.description.isEmpty()}" th:text="${book.description}">Description text</blockquote>
     <blockquote th:if="${book.description == null || book.description.isEmpty()}" th:text="#{book.description.empty}">No description</blockquote>
 
-    <hr/>
+    <hr th:unless="${isBlocked}" />
 
-    <div class="actions">
+    <div sec:authorize="hasRole('CUSTOMER')" th:unless="${isBlocked}" class="actions">
+        <form th:action="@{/clients/{email}/basket/add(email=${#authentication.name})}" method="post" style="display:inline;"
+              onsubmit="return handleAddToBasket(this);">
+            <input type="hidden" name="bookName" th:value="${book.name}"/>
+            <input type="hidden" name="quantity" id="hiddenQuantity"/>
+            <button type="submit" class="btn-add-to-basket" th:text="#{client.btn.addToBasket}">Add to Basket</button>
+        </form>
+    </div>
+
+    <div sec:authorize="hasRole('EMPLOYEE')" class="actions">
         <a class="btn-edit" th:href="@{/books/{name}/edit(name=${book.name})}" th:text="#{common.form.edit}">Edit</a>
 
         <form th:action="@{/books/{name}/delete(name=${book.name})}" method="post" style="display:inline;"
@@ -41,5 +50,23 @@
         </form>
     </div>
 </div>
+
+<script th:inline="javascript">
+    function handleAddToBasket(form) {
+        let quantityInput = prompt([[#{book.addToBasket.prompt}]]);
+        if (quantityInput === null) {
+            return false;
+        }
+
+        let quantity = parseInt(quantityInput.trim());
+        if (isNaN(quantity) || quantity <= 0) {
+            alert([[#{book.addToBasket.error}]]);
+            return false;
+        }
+
+        form.querySelector('#hiddenQuantity').value = quantity;
+        return true;
+    }
+</script>
 </body>
 </html>
