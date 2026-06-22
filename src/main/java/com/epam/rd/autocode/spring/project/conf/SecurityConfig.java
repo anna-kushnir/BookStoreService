@@ -26,9 +26,9 @@ public class SecurityConfig{
 
                         .requestMatchers(HttpMethod.GET, "/books", "/books/**").hasAnyRole("CUSTOMER", "EMPLOYEE")
                         .requestMatchers("/clients/{email}", "/employees/{email}").hasAnyRole("CUSTOMER", "EMPLOYEE")
-                        .requestMatchers("/employees/**", "/orders/employee/**", "/books/add").hasRole("EMPLOYEE")
-                        .requestMatchers(HttpMethod.POST, "/orders/{id}/confirm").hasRole("EMPLOYEE")
+                        .requestMatchers("/employees/**", "/orders/employee/**", "/orders/unconfirmed", "/books/add").hasRole("EMPLOYEE")
                         .requestMatchers("/clients/{email}/basket/**", "/clients/{email}/delete").hasRole("CUSTOMER")
+                        .requestMatchers(HttpMethod.POST, "/orders/confirm").hasRole("EMPLOYEE")
                         .requestMatchers(HttpMethod.POST, "/orders/checkout").hasRole("CUSTOMER")
 
                         .anyRequest().authenticated()

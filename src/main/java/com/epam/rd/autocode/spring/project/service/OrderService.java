@@ -2,6 +2,7 @@ package com.epam.rd.autocode.spring.project.service;
 
 import com.epam.rd.autocode.spring.project.dto.OrderDTO;
 
+import java.time.LocalDateTime;
 import java.util.*;
 
 public interface OrderService {
@@ -10,7 +11,9 @@ public interface OrderService {
 
     List<OrderDTO> getOrdersByEmployee(String employeeEmail);
 
+    List<OrderDTO> getAllUnconfirmedOrders();
+
     OrderDTO addOrder(OrderDTO order);
 
-    void confirmOrder(Long orderId, String employeeEmail);
+    void confirmOrder(String clientEmail, LocalDateTime orderDate, String employeeEmail);
 }

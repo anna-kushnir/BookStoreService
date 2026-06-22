@@ -16,7 +16,7 @@
      th:text="#{employee.deleteAdmin.error}"></div>
 
 <ul>
-    <li th:each="employee: ${employees}">
+    <li th:each="employee: ${employees}" class="li-columns">
         <div class="item-container employee-container">
             <p><span th:text="#{common.login.email}">Email</span>: <span th:text="${employee.email}">-</span></p>
             <p><span th:text="#{employee.phone}">Phone</span>: <span th:text="${employee.phone}">-</span></p>

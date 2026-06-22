@@ -38,7 +38,14 @@ public class OrderController {
     @GetMapping("/employee/{email}")
     public String getOrdersByEmployee(@PathVariable String email, Model model) {
         model.addAttribute("orders", orderService.getOrdersByEmployee(email));
+        model.addAttribute("employeeEmail", email);
         return "employees/employee_orders";
+    }
+
+    @GetMapping("/unconfirmed")
+    public String getAllUnconfirmedOrders(Model model) {
+        model.addAttribute("orders", orderService.getAllUnconfirmedOrders());
+        return "employees/unconfirmed_orders";
     }
 
     @PostMapping("/checkout")
@@ -71,10 +78,12 @@ public class OrderController {
         return "redirect:/orders/client/" + clientEmail + "?success";
     }
 
-    @PostMapping("/{id}/confirm")
-    public String confirmOrder(@PathVariable Long id,
+    @PostMapping("/confirm")
+    public String confirmOrder(@RequestParam String clientEmail,
+                               @RequestParam("orderDate") String orderDateStr,
                                @RequestParam String employeeEmail) {
-        orderService.confirmOrder(id, employeeEmail);
+        LocalDateTime orderDate = LocalDateTime.parse(orderDateStr);
+        orderService.confirmOrder(clientEmail, orderDate, employeeEmail);
         return "redirect:/orders/employee/" + employeeEmail;
     }
 }

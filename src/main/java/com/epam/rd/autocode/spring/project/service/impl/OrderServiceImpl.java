@@ -15,6 +15,7 @@ import org.modelmapper.ModelMapper;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
 @Service
@@ -46,14 +47,21 @@ public class OrderServiceImpl implements OrderService {
     }
 
     @Override
+    public List<OrderDTO> getAllUnconfirmedOrders() {
+        return orderRepository.findAllByEmployeeIsNull()
+                .stream()
+                .map(o -> modelMapper.map(o, OrderDTO.class))
+                .toList();
+    }
+
+    @Override
     @Transactional
     public OrderDTO addOrder(OrderDTO orderDTO) {
         Order order = modelMapper.map(orderDTO, Order.class);
 
         order.setClient(clientRepository.findByEmail(orderDTO.getClientEmail()).orElseThrow(() ->
                 new NotFoundException("Client with email '" + orderDTO.getClientEmail() + "' not found")));
-        order.setEmployee(employeeRepository.findByEmail(orderDTO.getEmployeeEmail()).orElseThrow(() ->
-                new NotFoundException("Employee with email '" + orderDTO.getEmployeeEmail() + "' not found")));
+        order.setEmployee(null);
 
         if (orderDTO.getBookItems() != null) {
             List<BookItem> items = orderDTO.getBookItems()
@@ -72,12 +80,12 @@ public class OrderServiceImpl implements OrderService {
     }
 
     @Override
-    public void confirmOrder(Long orderId, String employeeEmail) {
-        Order order = orderRepository.findById(orderId)
-                .orElseThrow(() -> new NotFoundException("Order with id '" + orderId + "' not found"));
+    public void confirmOrder(String clientEmail, LocalDateTime orderDate, String employeeEmail) {
+        Order order = orderRepository.findByClientEmailAndOrderDate(clientEmail, orderDate)
+                .orElseThrow(() -> new NotFoundException("Order with client email '" + clientEmail + "' and date '" + orderDate +"' not found"));
 
         Employee employee = employeeRepository.findByEmail(employeeEmail)
-                .orElseThrow(() -> new NotFoundException("Employee with email '" + orderId + "' not found"));
+                .orElseThrow(() -> new NotFoundException("Employee with email '" + employeeEmail + "' not found"));
 
         order.setEmployee(employee);
         orderRepository.save(order);

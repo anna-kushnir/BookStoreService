@@ -10,15 +10,21 @@ ul {
     padding: 0;
     margin: auto;
 }
+.ul-inner {
+    min-width: 250px;
+    width: 100%;
+}
 
 li {
-    display: grid;
-    grid-template-columns: 3fr 1fr;
-    align-items: center;
     padding: 20px;
     margin: 10px;
     border: 2px solid var(--text-color);
     border-radius: 7px;
+}
+.li-columns {
+    display: grid;
+    grid-template-columns: 3fr 1fr;
+    align-items: center;
 }
 
 .item-container {

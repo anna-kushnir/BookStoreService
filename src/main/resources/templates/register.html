@@ -15,7 +15,7 @@
      th:text="#{common.login.signUp.error}"></div>
 
 <div th:if="${param.alreadyExists}" class="alert alert-danger" role="alert"
-     th:text="#{client.alreadyExists.error}"></div>
+     th:text="#{common.user.alreadyExists.error}"></div>
 
 <form th:action="@{/register}" th:object="${client}" method="post">
     <label for="email" th:text="#{common.login.email}">Email</label>

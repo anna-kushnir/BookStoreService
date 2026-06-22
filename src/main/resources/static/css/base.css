@@ -17,7 +17,7 @@ nav {
 
 .menu, .lang-switcher {
     display: flex;
-    gap: 15px;
+    gap: 7px;
 }
 .menu {
     grid-column: 1/2;

@@ -5,3 +5,9 @@
     flex-direction: column;
     align-items: end;
 }
+
+.btn-order {
+    justify-self: center;
+    margin-top: 40px;
+    width: 300px;
+}

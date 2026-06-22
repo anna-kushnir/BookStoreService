@@ -5,6 +5,7 @@ import com.epam.rd.autocode.spring.project.exception.AlreadyExistException;
 import com.epam.rd.autocode.spring.project.exception.NotFoundException;
 import com.epam.rd.autocode.spring.project.model.Client;
 import com.epam.rd.autocode.spring.project.repo.ClientRepository;
+import com.epam.rd.autocode.spring.project.repo.EmployeeRepository;
 import com.epam.rd.autocode.spring.project.service.BasketService;
 import com.epam.rd.autocode.spring.project.service.ClientService;
 import lombok.RequiredArgsConstructor;
@@ -20,6 +21,7 @@ import java.util.concurrent.ConcurrentHashMap;
 public class ClientServiceImpl implements ClientService {
 
     private final ClientRepository clientRepository;
+    private final EmployeeRepository employeeRepository;
     private final ModelMapper modelMapper;
     private final BasketService basketService;
 
@@ -60,8 +62,9 @@ public class ClientServiceImpl implements ClientService {
 
     @Override
     public ClientDTO addClient(ClientDTO client) {
-        if (clientRepository.findByEmail(client.getEmail()).isPresent()) {
-            throw new AlreadyExistException("Client with email '" + client.getEmail() + "' already exists");
+        if (clientRepository.findByEmail(client.getEmail()).isPresent()
+                || employeeRepository.findByEmail(client.getEmail()).isPresent()) {
+            throw new AlreadyExistException("User with email '" + client.getEmail() + "' already exists");
         }
         return modelMapper.map(clientRepository.save(modelMapper.map(client, Client.class)), ClientDTO.class);
     }

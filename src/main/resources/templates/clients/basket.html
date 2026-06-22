@@ -11,13 +11,13 @@
 <div th:replace="~{fragments/layout :: navbar}"></div>
 
 <h2 th:unless="${basketItems.isEmpty()}" th:text="#{client.title.basket}">Basket</h2>
-<h2 th:if="${basketItems.isEmpty()}" th:text="#{client.title.basket.empty}">Basket is empty</h2>
+<h2 th:if="${basketItems.isEmpty()}" th:text="#{client.basket.empty}">Basket is empty</h2>
 
 <div th:if="${param.error}" class="alert alert-danger" role="alert"
      th:text="#{client.basket.error}"></div>
 
 <ul>
-    <li th:each="item: ${basketItems}">
+    <li th:each="item: ${basketItems}" class="li-columns">
         <a class="item-container" th:href="@{/books/{name}(name=${item.bookName})}">
             <p><span th:text="#{book.name.short}">Name</span>: <span th:text="${item.bookName}">-</span></p>
             <p><span th:text="#{book.quantity}">Quantity</span>: <span th:text="${item.quantity}">-</span></p>
@@ -38,6 +38,13 @@
         </div>
     </li>
 </ul>
+
+<form th:unless="${basketItems.isEmpty()}"
+      th:action="@{/orders/checkout}" method="post"
+      th:onsubmit="|return confirm('#{client.order.confirm}');|">
+    <input type="hidden" name="clientEmail" th:value="${clientEmail}"/>
+    <button type="submit" class="btn btn-safe btn-order" th:text="#{client.btn.order}">Make an Order</button>
+</form>
 
 <script th:inline="javascript">
     function handleEditQuantity(form) {

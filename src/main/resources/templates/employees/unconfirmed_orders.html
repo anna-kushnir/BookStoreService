@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="#{employee.title.orders.new}">New Orders</title>
+    <link rel="stylesheet" th:href="@{/css/base.css}" />
+    <link rel="stylesheet" th:href="@{/css/lists.css}" />
+</head>
+<body>
+<div th:replace="~{fragments/layout :: navbar}"></div>
+
+<h2 th:unless="${orders.isEmpty()}" th:text="#{employee.title.orders.new}">New Orders</h2>
+<h2 th:if="${orders.isEmpty()}" th:text="#{employee.orders.new.empty}">There is no new orders</h2>
+
+<ul>
+    <li th:each="order: ${orders}">
+        <div class="item-container">
+            <p><span th:text="#{common.order.date}">Order Date</span>: <span th:text="${#temporals.format(order.orderDate, 'dd MMMM yyyy HH:mm')}">-</span></p>
+            <p><span th:text="#{common.order.price}">Total Price</span>: <span th:text="${order.price}">-</span>$</p>
+
+            <form th:action="@{/orders/confirm}" method="post">
+                <input type="hidden" name="clientEmail" th:value="${order.clientEmail}"/>
+                <input type="hidden" name="orderDate" th:value="${order.orderDate}"/>
+                <input type="hidden" name="employeeEmail" th:value="${#authentication.name}"/>
+                <button type="submit" class="btn btn-safe" th:text="#{employee.orders.confirm}">Confirm Order</button>
+            </form>
+
+            <p><span th:text="#{common.order.books}">Ordered Books</span>:</p>
+            <ul class="ul-inner">
+                <li th:each="item: ${order.bookItems}">
+                    <a class="item-container" th:href="@{/books/{name}(name=${item.bookName})}">
+                        <p><span th:text="#{book.name.short}">Name</span>: <span th:text="${item.bookName}">-</span></p>
+                        <p><span th:text="#{book.quantity}">Quantity</span>: <span th:text="${item.quantity}">-</span></p>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </li>
+</ul>
+</body>
+</html>

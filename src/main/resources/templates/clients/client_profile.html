@@ -26,7 +26,7 @@
     <label for="balance" th:text="#{client.balance}">Balance</label>
     <input id="balance" th:field="*{balance}" type="number" step="0.01" min="0" required />
 
-    <button type="submit" class="btn submit-btn" th:text="#{common.form.submit}">Submit</button>
+    <button type="submit" class="btn btn-base submit-btn" th:text="#{common.form.submit}">Submit</button>
 </form>
 
 <form sec:authorize="hasRole('CUSTOMER')"

@@ -10,7 +10,14 @@
             <a sec:authorize="hasRole('CUSTOMER')"
                th:href="@{/clients/{email}/basket(email=${#authentication.name})}"
                th:text="#{client.title.basket}"></a>
-            <span sec:authorize="hasRole('CUSTOMER')">|</span>
+            <a sec:authorize="hasRole('EMPLOYEE')"
+               th:href="@{/orders/unconfirmed}"
+               th:text="#{employee.title.orders.new}"></a>
+            |
+            <a sec:authorize="hasRole('EMPLOYEE')"
+               th:href="@{/orders/employee/{email}(email=${#authentication.name})}"
+               th:text="#{employee.title.orders}"></a>
+            <span sec:authorize="hasRole('EMPLOYEE')">|</span>
 
             <a sec:authorize="hasRole('EMPLOYEE')"
                th:href="@{/clients}"

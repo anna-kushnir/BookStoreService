@@ -3,9 +3,32 @@
 <head>
     <meta charset="UTF-8">
     <title th:text="#{employee.title.orders}">Employee Orders</title>
+    <link rel="stylesheet" th:href="@{/css/base.css}" />
+    <link rel="stylesheet" th:href="@{/css/lists.css}" />
 </head>
 <body>
 <div th:replace="~{fragments/layout :: navbar}"></div>
 
+<h2 th:unless="${orders.isEmpty()}"><span th:text="#{employee.orders.header}">Orders for employee</span>: <span th:text="${employeeEmail}">-</span></h2>
+<h2 th:if="${orders.isEmpty()}" th:text="#{employee.orders.empty}">There is no orders confirmed by you yet</h2>
+
+<ul>
+    <li th:each="order: ${orders}">
+        <div class="item-container">
+            <p><span th:text="#{common.order.date}">Order Date</span>: <span th:text="${#temporals.format(order.orderDate, 'dd MMMM yyyy HH:mm')}">-</span></p>
+            <p><span th:text="#{common.order.price}">Total Price</span>: <span th:text="${order.price}">-</span>$</p>
+
+            <p><span th:text="#{common.order.books}">Ordered Books</span>:</p>
+            <ul class="ul-inner">
+                <li th:each="item: ${order.bookItems}">
+                    <a class="item-container" th:href="@{/books/{name}(name=${item.bookName})}">
+                        <p><span th:text="#{book.name.short}">Name</span>: <span th:text="${item.bookName}">-</span></p>
+                        <p><span th:text="#{book.quantity}">Quantity</span>: <span th:text="${item.quantity}">-</span></p>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </li>
+</ul>
 </body>
 </html>

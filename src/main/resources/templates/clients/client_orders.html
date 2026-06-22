@@ -3,9 +3,35 @@
 <head>
     <meta charset="UTF-8">
     <title th:text="#{client.title.orders}">Client Orders</title>
+    <link rel="stylesheet" th:href="@{/css/base.css}" />
+    <link rel="stylesheet" th:href="@{/css/lists.css}" />
 </head>
 <body>
 <div th:replace="~{fragments/layout :: navbar}"></div>
 
+<h2 th:unless="${orders.isEmpty()}" th:text="#{client.title.orders}">My Orders</h2>
+<h2 th:if="${orders.isEmpty()}" th:text="#{client.orders.empty}">There is no orders yet</h2>
+
+<ul>
+    <li th:each="order: ${orders}">
+        <div class="item-container">
+            <p><span th:text="#{common.order.date}">Order Date</span>: <span th:text="${#temporals.format(order.orderDate, 'dd MMMM yyyy HH:mm')}">-</span></p>
+            <p><span th:text="#{common.order.price}">Total Price</span>: <span th:text="${order.price}">-</span>$</p>
+
+            <p class="alert-success" th:unless="${order.employeeEmail == null}"><span th:text="#{common.order.confirmed}">Confirmed</span>: <span th:text="${order.employeeEmail}">-</span></p>
+            <p class="alert-danger" th:if="${order.employeeEmail == null}" th:text="#{common.order.unconfirmed}">Not confirmed</p>
+
+            <p><span th:text="#{common.order.books}">Ordered Books</span>:</p>
+            <ul class="ul-inner">
+                <li th:each="item: ${order.bookItems}">
+                    <a class="item-container" th:href="@{/books/{name}(name=${item.bookName})}">
+                        <p><span th:text="#{book.name.short}">Name</span>: <span th:text="${item.bookName}">-</span></p>
+                        <p><span th:text="#{book.quantity}">Quantity</span>: <span th:text="${item.quantity}">-</span></p>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </li>
+</ul>
 </body>
 </html>
