@@ -1,10 +1,7 @@
 package com.epam.rd.autocode.spring.project.controller;
 
-import com.epam.rd.autocode.spring.project.dto.BookDTO;
 import com.epam.rd.autocode.spring.project.dto.BookItemDTO;
-import com.epam.rd.autocode.spring.project.dto.OrderDTO;
 import com.epam.rd.autocode.spring.project.service.BasketService;
-import com.epam.rd.autocode.spring.project.service.BookService;
 import com.epam.rd.autocode.spring.project.service.ClientService;
 import com.epam.rd.autocode.spring.project.service.OrderService;
 import lombok.RequiredArgsConstructor;
@@ -13,7 +10,6 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 
-import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.List;
 
@@ -25,10 +21,9 @@ public class OrderController {
     private final OrderService orderService;
     private final ClientService clientService;
     private final BasketService basketService;
-    private final BookService bookService;
 
     @GetMapping("/client/{email}")
-    @PreAuthorize("hasRole('EMPLOYEE') or #email == authentication.name")
+    @PreAuthorize("#email == authentication.name")
     public String getOrdersByClient(@PathVariable String email, Model model) {
         model.addAttribute("orders", orderService.getOrdersByClient(email));
         model.addAttribute("clientEmail", email);
@@ -59,23 +54,10 @@ public class OrderController {
             return "redirect:/clients/" + clientEmail + "/basket?emptyError";
         }
 
-        BigDecimal totalPrice = BigDecimal.ZERO;
-        for (BookItemDTO item : basketItems) {
-            BookDTO book = bookService.getBookByName(item.getBookName());
-            totalPrice = totalPrice.add(book.getPrice().multiply(BigDecimal.valueOf(item.getQuantity())));
+        if (orderService.makeOrderFromBasket(clientEmail, basketItems)) {
+            return "redirect:/orders/client/" + clientEmail + "?success";
         }
-
-        OrderDTO orderDTO = new OrderDTO();
-        orderDTO.setClientEmail(clientEmail);
-        orderDTO.setEmployeeEmail(null);
-        orderDTO.setOrderDate(LocalDateTime.now());
-        orderDTO.setPrice(totalPrice);
-        orderDTO.setBookItems(basketItems);
-
-        orderService.addOrder(orderDTO);
-        basketService.clearBasket(clientEmail);
-
-        return "redirect:/orders/client/" + clientEmail + "?success";
+        return "redirect:/clients/" + clientEmail + "/basket?notEnoughFunds";
     }
 
     @PostMapping("/confirm")

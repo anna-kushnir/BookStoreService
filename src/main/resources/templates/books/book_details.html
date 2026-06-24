@@ -41,7 +41,7 @@
         </form>
     </div>
 
-    <div sec:authorize="hasRole('EMPLOYEE')" class="actions">
+    <div sec:authorize="hasAnyRole('ADMIN', 'EMPLOYEE')" class="actions">
         <a class="btn btn-base" th:href="@{/books/{name}/edit(name=${book.name})}" th:text="#{common.form.edit}">Edit</a>
 
         <form th:action="@{/books/{name}/delete(name=${book.name})}" method="post" style="display:inline;"

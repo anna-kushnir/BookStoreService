@@ -38,9 +38,8 @@ public class BaseConfig implements WebMvcConfigurer {
             mapper.skip(Order::setBookItems);
         }).implicitMappings();
 
-        modelMapper.createTypeMap(BookItem.class, BookItemDTO.class).addMappings(mapper -> {
-            mapper.map(src -> src.getBook().getName(), BookItemDTO::setBookName);
-        });
+        modelMapper.createTypeMap(BookItem.class, BookItemDTO.class).addMappings(mapper ->
+                mapper.map(src -> src.getBook().getName(), BookItemDTO::setBookName));
 
         modelMapper.emptyTypeMap(BookItemDTO.class, BookItem.class).addMappings(mapper -> {
             mapper.skip(BookItem::setBook);
@@ -73,5 +72,9 @@ public class BaseConfig implements WebMvcConfigurer {
     public void addResourceHandlers(ResourceHandlerRegistry registry) {
         registry.addResourceHandler("/css/**")
                 .addResourceLocations("classpath:/static/css/");
+        registry.addResourceHandler("/js/**")
+                .addResourceLocations("classpath:/static/js/");
+        registry.addResourceHandler("/favicon.ico")
+                .addResourceLocations("classpath:/static/");
     }
 }

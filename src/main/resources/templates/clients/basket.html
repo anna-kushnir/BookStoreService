@@ -13,8 +13,10 @@
 <h2 th:unless="${basketItems.isEmpty()}" th:text="#{client.title.basket}">Basket</h2>
 <h2 th:if="${basketItems.isEmpty()}" th:text="#{client.basket.empty}">Basket is empty</h2>
 
-<div th:if="${param.error}" class="alert alert-danger" role="alert"
-     th:text="#{client.basket.error}"></div>
+<div th:if="${param.emptyError}" class="alert alert-danger" role="alert"
+     th:text="#{client.basket.emptyError}"></div>
+<div th:if="${param.notEnoughFunds}" class="alert alert-danger" role="alert"
+     th:text="#{client.basket.notEnoughFunds}"></div>
 
 <ul>
     <li th:each="item: ${basketItems}" class="li-columns">
@@ -38,6 +40,10 @@
         </div>
     </li>
 </ul>
+
+<hr th:unless="${basketItems.isEmpty()}" />
+<div th:unless="${basketItems.isEmpty()}" class="total-price"><span th:text="#{client.basket.totalPrice}"></span>: <span th:text="${totalPrice}"></span>$</div>
+<hr th:unless="${basketItems.isEmpty()}" />
 
 <form th:unless="${basketItems.isEmpty()}"
       th:action="@{/orders/checkout}" method="post"

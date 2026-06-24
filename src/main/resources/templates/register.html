@@ -19,13 +19,39 @@
 
 <form th:action="@{/register}" th:object="${client}" method="post">
     <label for="email" th:text="#{common.login.email}">Email</label>
-    <input id="email" th:field="*{email}" type="email" required placeholder="name@example.com" />
+    <input id="email" th:field="*{email}" type="email"
+           placeholder="name@example.com"
+           required
+           class="custom-validated"
+           th:errorclass="field-error"
+           th:data-msg-required="#{common.user.email.notBlank}"
+           th:data-msg-bad-format="#{common.user.email.invalid}" />
+    <span class="validation-error" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></span>
 
     <label for="name" th:text="#{client.name}">Name</label>
-    <input id="name" th:field="*{name}" type="text" required placeholder="Harry Potter" />
+    <input id="name" th:field="*{name}" type="text"
+           placeholder="Harry Potter"
+           minlength="2"
+           maxlength="50"
+           required
+           class="custom-validated"
+           th:errorclass="field-error"
+           th:data-msg-required="#{common.user.name.notBlank}"
+           th:data-msg-too-short="#{common.user.name.size}" />
+    <span class="validation-error" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></span>
 
     <label for="password" th:text="#{common.login.password}">Password</label>
-    <input id="password" th:field="*{password}" type="password" required placeholder="********" />
+    <input id="password" th:field="*{password}" type="password"
+           minlength="6"
+           placeholder="********"
+           required
+           class="custom-validated"
+           th:errorclass="field-error"
+           th:data-msg-required="#{common.user.password.notBlank}"
+           th:data-msg-too-short="#{common.user.password.size}" />
+    <span class="validation-error" th:if="${#fields.hasErrors('password')}" th:errors="*{password}"></span>
+
+    <input type="hidden" name="balance" value="0.00" />
 
     <button type="submit" class="btn btn-base submit-btn" th:text="#{common.login.signUp}">Sign up</button>
 </form>
@@ -34,5 +60,7 @@
     <span th:text="#{common.login.account.present}">Already have account?</span>
     <a th:href="@{/login}" th:text="#{common.login.signIn}">Sign in</a>
 </div>
+
+<script th:src="@{/js/validation.js}"></script>
 </body>
 </html>

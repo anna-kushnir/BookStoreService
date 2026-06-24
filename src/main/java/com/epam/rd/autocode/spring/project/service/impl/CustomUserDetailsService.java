@@ -34,10 +34,13 @@ public class CustomUserDetailsService implements UserDetailsService {
         Optional<Employee> employeeOptional = employeeRepository.findByEmail(email);
         if (employeeOptional.isPresent()) {
             Employee employee = employeeOptional.get();
-            return User.withUsername(employee.getEmail())
-                    .password(employee.getPassword())
-                    .roles("EMPLOYEE")
-                    .build();
+            User.UserBuilder userBuilder = User.withUsername(employee.getEmail())
+                    .password(employee.getPassword());
+            if (employee.getId() == 1) {
+                return userBuilder.roles("ADMIN").build();
+            } else {
+                return userBuilder.roles("EMPLOYEE").build();
+            }
         }
 
         throw new UsernameNotFoundException("User with email '" + email + "' not found");

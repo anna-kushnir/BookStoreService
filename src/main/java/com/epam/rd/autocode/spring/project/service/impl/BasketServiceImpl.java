@@ -2,11 +2,13 @@ package com.epam.rd.autocode.spring.project.service.impl;
 
 import com.epam.rd.autocode.spring.project.dto.BookItemDTO;
 import com.epam.rd.autocode.spring.project.exception.NotFoundException;
+import com.epam.rd.autocode.spring.project.model.Book;
 import com.epam.rd.autocode.spring.project.repo.BookRepository;
 import com.epam.rd.autocode.spring.project.service.BasketService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -65,6 +67,17 @@ public class BasketServiceImpl implements BasketService {
     @Override
     public List<BookItemDTO> getBasketByClient(String clientEmail) {
         return storage.getOrDefault(clientEmail, new ArrayList<>());
+    }
+
+    @Override
+    public BigDecimal countTotalPrice(List<BookItemDTO> basketItems) {
+        BigDecimal totalPrice = BigDecimal.ZERO;
+        for (BookItemDTO item : basketItems) {
+            Book book = bookRepository.findByName(item.getBookName()).orElseThrow(() ->
+                    new NotFoundException("Book with name '" + item.getBookName() + "' not found"));
+            totalPrice = totalPrice.add(book.getPrice().multiply(BigDecimal.valueOf(item.getQuantity())));
+        }
+        return totalPrice;
     }
 
     @Override

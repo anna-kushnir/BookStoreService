@@ -31,5 +31,20 @@
         </form>
     </li>
 </ul>
+
+<div th:if="${totalPages > 1}" class="pagination-panel">
+    <a class="previous-page" th:if="${currentPage > 0}"
+       th:href="@{/employees(page=${currentPage - 1})}">&laquo;</a>
+
+    <span class="page" th:each="i : ${#numbers.sequence(0, totalPages - 1)}">
+        <span th:if="${currentPage == i}" th:text="${i + 1}" class="active-page">1</span>
+        <a th:if="${currentPage != i}"
+           th:href="@{/employees(page=${i})}"
+           th:text="${i + 1}" class="non-active-page">1</a>
+    </span>
+
+    <a class="next-page" th:if="${currentPage < totalPages - 1}"
+       th:href="@{/employees(page=${currentPage + 1})}">&raquo;</a>
+</div>
 </body>
 </html>

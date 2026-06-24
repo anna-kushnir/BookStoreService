@@ -1,5 +1,6 @@
 package com.epam.rd.autocode.spring.project.service;
 
+import com.epam.rd.autocode.spring.project.dto.BookItemDTO;
 import com.epam.rd.autocode.spring.project.dto.OrderDTO;
 
 import java.time.LocalDateTime;
@@ -12,6 +13,8 @@ public interface OrderService {
     List<OrderDTO> getOrdersByEmployee(String employeeEmail);
 
     List<OrderDTO> getAllUnconfirmedOrders();
+
+    boolean makeOrderFromBasket(String clientEmail, List<BookItemDTO> basketItems);
 
     OrderDTO addOrder(OrderDTO order);
 

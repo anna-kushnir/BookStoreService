@@ -1,40 +1,43 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
-<head><title></title></head>
+<head>
+    <title></title>
+    <link rel="icon" type="image/x-icon" th:href="@{/favicon.ico}" />
+</head>
 <body>
 <header th:fragment="navbar">
     <nav>
-        <div sec:authorize="hasAnyRole('EMPLOYEE', 'CUSTOMER')" class="menu">
+        <div sec:authorize="hasAnyRole('ADMIN', 'EMPLOYEE', 'CUSTOMER')" class="menu">
             <a th:href="@{/books}" th:text="#{book.title.all}"></a>
             |
             <a sec:authorize="hasRole('CUSTOMER')"
                th:href="@{/clients/{email}/basket(email=${#authentication.name})}"
                th:text="#{client.title.basket}"></a>
-            <a sec:authorize="hasRole('EMPLOYEE')"
+            <a sec:authorize="hasAnyRole('ADMIN', 'EMPLOYEE')"
                th:href="@{/orders/unconfirmed}"
                th:text="#{employee.title.orders.new}"></a>
             |
-            <a sec:authorize="hasRole('EMPLOYEE')"
+            <a sec:authorize="hasAnyRole('ADMIN', 'EMPLOYEE')"
                th:href="@{/orders/employee/{email}(email=${#authentication.name})}"
                th:text="#{employee.title.orders}"></a>
-            <span sec:authorize="hasRole('EMPLOYEE')">|</span>
+            <span sec:authorize="hasAnyRole('ADMIN', 'EMPLOYEE')">|</span>
 
-            <a sec:authorize="hasRole('EMPLOYEE')"
+            <a sec:authorize="hasAnyRole('ADMIN', 'EMPLOYEE')"
                th:href="@{/clients}"
                th:text="#{client.title.all}"></a>
             <a sec:authorize="hasRole('CUSTOMER')"
                th:href="@{/orders/client/{email}(email=${#authentication.name})}"
                th:text="#{client.title.orders}"></a>
             |
-            <a sec:authorize="${#authentication.name == 'john.doe@email.com'}"
+            <a sec:authorize="hasRole('ADMIN')"
                th:href="@{/employees}"
                th:text="#{employee.title.all}"></a>
-            <span sec:authorize="${#authentication.name == 'john.doe@email.com'}">|</span>
+            <span sec:authorize="hasRole('ADMIN')">|</span>
 
             <a sec:authorize="hasRole('CUSTOMER')"
                th:href="@{/clients/{email}(email=${#authentication.name})}"
                th:text="#{client.title.profile.short}"></a>
-            <a sec:authorize="hasRole('EMPLOYEE')"
+            <a sec:authorize="hasAnyRole('ADMIN', 'EMPLOYEE')"
                th:href="@{/employees/{email}(email=${#authentication.name})}"
                th:text="#{employee.title.profile}"></a>
             |

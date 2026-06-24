@@ -3,10 +3,15 @@ package com.epam.rd.autocode.spring.project.controller;
 import com.epam.rd.autocode.spring.project.dto.EmployeeDTO;
 import com.epam.rd.autocode.spring.project.exception.AlreadyExistException;
 import com.epam.rd.autocode.spring.project.service.EmployeeService;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 
 @Controller
@@ -17,22 +22,31 @@ public class EmployeeController {
     private final EmployeeService employeeService;
 
     @GetMapping
-    @PreAuthorize("'john.doe@email.com' == authentication.name")
-    public String getAllEmployees(Model model) {
-        model.addAttribute("employees", employeeService.getAllEmployees());
+    @PreAuthorize("hasRole('ADMIN')")
+    public String getAllEmployees(@RequestParam(defaultValue = "0") int page,
+                                  Model model) {
+        Pageable pageable = PageRequest.of(page, 3);
+        Page<EmployeeDTO> employeePage = employeeService.getAllEmployees(pageable);
+        model.addAttribute("employees", employeePage.getContent());
+        model.addAttribute("currentPage", page);
+        model.addAttribute("totalPages", employeePage.getTotalPages());
         return "employees/all_employees";
     }
 
     @GetMapping("/add")
-    @PreAuthorize("'john.doe@email.com' == authentication.name")
+    @PreAuthorize("hasRole('ADMIN')")
     public String addEmployeeForm(Model model) {
         model.addAttribute("employee", new EmployeeDTO());
         return "employees/add_employee";
     }
 
     @PostMapping("/add")
-    @PreAuthorize("'john.doe@email.com' == authentication.name")
-    public String processAddEmployee(@ModelAttribute("employee") EmployeeDTO employeeDTO) {
+    @PreAuthorize("hasRole('ADMIN')")
+    public String processAddEmployee(@Valid @ModelAttribute("employee") EmployeeDTO employeeDTO,
+                                     BindingResult bindingResult) {
+        if (bindingResult.hasErrors()) {
+            return "employees/add_employee";
+        }
         try {
             employeeService.addEmployee(employeeDTO);
             return "redirect:/employees";
@@ -44,7 +58,7 @@ public class EmployeeController {
     }
 
     @PostMapping("/{email}/delete")
-    @PreAuthorize("'john.doe@email.com' == authentication.name")
+    @PreAuthorize("hasRole('ADMIN')")
     public String deleteEmployee(@PathVariable String email) {
         if (email.equals("john.doe@email.com")) {
             return "redirect:/employees?denied";
@@ -63,7 +77,11 @@ public class EmployeeController {
     @PostMapping("/{email}/edit")
     @PreAuthorize("#email == authentication.name")
     public String processEditEmployee(@PathVariable String email,
-                                    @ModelAttribute("employee") EmployeeDTO employeeDTO) {
+                                    @Valid @ModelAttribute("employee") EmployeeDTO employeeDTO,
+                                      BindingResult bindingResult) {
+        if (bindingResult.hasErrors()) {
+            return "employees/employee_profile";
+        }
         employeeService.updateEmployeeByEmail(email, employeeDTO);
         return "redirect:/employees/" + email;
     }

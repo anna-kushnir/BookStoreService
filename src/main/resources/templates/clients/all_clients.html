@@ -9,7 +9,8 @@
 <body>
 <div th:replace="~{fragments/layout :: navbar}"></div>
 
-<h2 th:text="#{client.title.all}">All Clients</h2>
+<h2 th:unless="${clients.isEmpty()}" th:text="#{client.title.all}">All Clients</h2>
+<h2 th:if="${clients.isEmpty()}" th:text="#{client.all.empty}">There is no clients yet</h2>
 
 <ul>
     <li th:each="client: ${clients}">
@@ -20,5 +21,20 @@
         </a>
     </li>
 </ul>
+
+<div th:if="${totalPages > 1}" class="pagination-panel">
+    <a class="previous-page" th:if="${currentPage > 0}"
+       th:href="@{/clients(page=${currentPage - 1})}">&laquo;</a>
+
+    <span class="page" th:each="i : ${#numbers.sequence(0, totalPages - 1)}">
+        <span th:if="${currentPage == i}" th:text="${i + 1}" class="active-page">1</span>
+        <a th:if="${currentPage != i}"
+           th:href="@{/clients(page=${i})}"
+           th:text="${i + 1}" class="non-active-page">1</a>
+    </span>
+
+    <a class="next-page" th:if="${currentPage < totalPages - 1}"
+       th:href="@{/clients(page=${currentPage + 1})}">&raquo;</a>
+</div>
 </body>
 </html>

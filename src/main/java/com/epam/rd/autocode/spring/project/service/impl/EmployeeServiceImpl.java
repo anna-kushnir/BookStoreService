@@ -9,9 +9,10 @@ import com.epam.rd.autocode.spring.project.repo.EmployeeRepository;
 import com.epam.rd.autocode.spring.project.service.EmployeeService;
 import lombok.RequiredArgsConstructor;
 import org.modelmapper.ModelMapper;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
-
-import java.util.List;
 
 @Service
 @RequiredArgsConstructor
@@ -20,13 +21,12 @@ public class EmployeeServiceImpl implements EmployeeService {
     private final EmployeeRepository employeeRepository;
     private final ClientRepository clientRepository;
     private final ModelMapper modelMapper;
+    private final PasswordEncoder passwordEncoder;
 
     @Override
-    public List<EmployeeDTO> getAllEmployees() {
-        return employeeRepository.findAll()
-                .stream()
-                .map(e -> modelMapper.map(e, EmployeeDTO.class))
-                .toList();
+    public Page<EmployeeDTO> getAllEmployees(Pageable pageable) {
+        return employeeRepository.findAll(pageable)
+                .map(e -> modelMapper.map(e, EmployeeDTO.class));
     }
 
     @Override
@@ -56,11 +56,16 @@ public class EmployeeServiceImpl implements EmployeeService {
     }
 
     @Override
-    public EmployeeDTO addEmployee(EmployeeDTO employee) {
-        if (employeeRepository.findByEmail(employee.getEmail()).isPresent()
-                || clientRepository.findByEmail(employee.getEmail()).isPresent()) {
-            throw new AlreadyExistException("User with email '" + employee.getEmail() + "' already exists");
+    public EmployeeDTO addEmployee(EmployeeDTO employeeDto) {
+        if (employeeRepository.findByEmail(employeeDto.getEmail()).isPresent()
+                || clientRepository.findByEmail(employeeDto.getEmail()).isPresent()) {
+            throw new AlreadyExistException("User with email '" + employeeDto.getEmail() + "' already exists");
         }
-        return modelMapper.map(employeeRepository.save(modelMapper.map(employee, Employee.class)), EmployeeDTO.class);
+
+        String encodedPassword = passwordEncoder.encode(employeeDto.getPassword());
+        Employee employee = modelMapper.map(employeeDto, Employee.class);
+        employee.setPassword(encodedPassword);
+
+        return modelMapper.map(employeeRepository.save(employee), EmployeeDTO.class);
     }
 }

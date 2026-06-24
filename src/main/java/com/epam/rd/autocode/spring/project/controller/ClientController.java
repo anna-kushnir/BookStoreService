@@ -1,13 +1,21 @@
 package com.epam.rd.autocode.spring.project.controller;
 
+import com.epam.rd.autocode.spring.project.dto.BookItemDTO;
 import com.epam.rd.autocode.spring.project.dto.ClientDTO;
 import com.epam.rd.autocode.spring.project.service.BasketService;
 import com.epam.rd.autocode.spring.project.service.ClientService;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @Controller
 @RequiredArgsConstructor
@@ -18,14 +26,19 @@ public class ClientController {
     private final BasketService basketService;
 
     @GetMapping
-    @PreAuthorize("hasRole('EMPLOYEE')")
-    public String getAllClients(Model model) {
-        model.addAttribute("clients", clientService.getAllClients());
+    @PreAuthorize("hasAnyRole('ADMIN', 'EMPLOYEE')")
+    public String getAllClients(@RequestParam(defaultValue = "0") int page,
+                                Model model) {
+        Pageable pageable = PageRequest.of(page, 3);
+        Page<ClientDTO> clientPage = clientService.getAllClients(pageable);
+        model.addAttribute("clients", clientPage.getContent());
+        model.addAttribute("currentPage", page);
+        model.addAttribute("totalPages", clientPage.getTotalPages());
         return "clients/all_clients";
     }
 
     @GetMapping("/{email}")
-    @PreAuthorize("hasRole('EMPLOYEE') or #email == authentication.name")
+    @PreAuthorize("hasAnyRole('ADMIN', 'EMPLOYEE') or #email == authentication.name")
     public String getClientByEmail(@PathVariable String email, Model model) {
         model.addAttribute("client", clientService.getClientByEmail(email));
         model.addAttribute("isBlocked", clientService.isClientBlocked(email));
@@ -35,7 +48,11 @@ public class ClientController {
     @PostMapping("/{email}/edit")
     @PreAuthorize("#email == authentication.name")
     public String processEditClient(@PathVariable String email,
-                                    @ModelAttribute("client") ClientDTO clientDTO) {
+                                    @Valid @ModelAttribute("client") ClientDTO clientDTO,
+                                    BindingResult bindingResult) {
+        if (bindingResult.hasErrors()) {
+            return "clients/client_profile";
+        }
         clientService.updateClientByEmail(email, clientDTO);
         return "redirect:/clients/" + email;
     }
@@ -56,7 +73,9 @@ public class ClientController {
         if (clientService.isClientBlocked(email)) {
             return "redirect:/books?blockedError";
         }
-        model.addAttribute("basketItems", basketService.getBasketByClient(email));
+        List<BookItemDTO> basketItems = basketService.getBasketByClient(email);
+        model.addAttribute("basketItems", basketItems);
+        model.addAttribute("totalPrice", basketService.countTotalPrice(basketItems));
         model.addAttribute("clientEmail", email);
         return "clients/basket";
     }
@@ -99,14 +118,14 @@ public class ClientController {
     // BLOCKING BY EMPLOYEES
 
     @PostMapping("/{email}/block")
-    @PreAuthorize("hasRole('EMPLOYEE')")
+    @PreAuthorize("hasAnyRole('ADMIN', 'EMPLOYEE')")
     public String blockClient(@PathVariable String email) {
         clientService.blockClientByEmail(email);
         return "redirect:/clients/" + email;
     }
 
     @PostMapping("/{email}/unblock")
-    @PreAuthorize("hasRole('EMPLOYEE')")
+    @PreAuthorize("hasAnyRole('ADMIN', 'EMPLOYEE')")
     public String unblockClient(@PathVariable String email) {
         clientService.unblockClientByEmail(email);
         return "redirect:/clients/" + email;

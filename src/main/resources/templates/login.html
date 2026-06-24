@@ -18,10 +18,20 @@
 
 <form th:action="@{/login}" method="post">
     <label for="username" th:text="#{common.login.email}">Email</label>
-    <input id="username" name="username" type="email" required placeholder="name@example.com" />
+    <input id="username" name="username" type="email"
+           placeholder="name@example.com"
+           required
+           class="custom-validated"
+           th:data-msg-required="#{common.user.email.notBlank}"
+           th:data-msg-bad-format="#{common.user.email.invalid}" />
 
     <label for="password" th:text="#{common.login.password}">Password</label>
-    <input id="password" name="password" type="password" required placeholder="********" />
+    <input id="password" name="password" type="password"
+           placeholder="********"
+           required
+           class="custom-validated"
+           th:data-msg-required="#{common.user.password.notBlank}"
+           th:data-msg-too-short="#{common.user.password.size}" />
 
     <button type="submit" class="btn btn-base submit-btn" th:text="#{common.login.signIn}">Sign in</button>
 </form>
@@ -30,5 +40,7 @@
     <span th:text="#{common.login.account.absent}">Don't have account?</span>
     <a th:href="@{/register}" th:text="#{common.login.signUp}">Sign up</a>
 </div>
+
+<script th:src="@{/js/validation.js}"></script>
 </body>
 </html>

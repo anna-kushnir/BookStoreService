@@ -12,6 +12,9 @@
 <h2 th:unless="${orders.isEmpty()}" th:text="#{client.title.orders}">My Orders</h2>
 <h2 th:if="${orders.isEmpty()}" th:text="#{client.orders.empty}">There is no orders yet</h2>
 
+<div th:if="${param.success}" class="alert alert-success" role="alert"
+     th:text="#{client.orders.success}"></div>
+
 <ul>
     <li th:each="order: ${orders}">
         <div class="item-container">

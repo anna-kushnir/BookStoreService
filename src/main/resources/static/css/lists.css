@@ -54,3 +54,43 @@ li {
     width: min-content;
     margin: 0;
 }
+
+.filter-panel {
+    margin: 20px 0;
+    padding: 10px;
+    border-top: 1px solid #131313;
+    border-bottom: 1px solid #131313;
+}
+.filter-form {
+    display: flex;
+    gap: 10px;
+}
+.search-field {
+    padding: 5px;
+    width: 250px;
+}
+
+.pagination-panel {
+    margin-top: 20px;
+    display: flex;
+    gap: 5px;
+}
+.pagination-panel a {
+    text-decoration: none;
+    color: #333;
+}
+
+.page {
+    display: block;
+}
+
+.previous-page, .next-page, .active-page, .non-active-page {
+    display: block;
+    padding: 8px 12px;
+    border: 1px solid #ccc;
+}
+.active-page {
+    background-color: #0066ff;
+    color: white;
+    border-color: #0066ff;
+}

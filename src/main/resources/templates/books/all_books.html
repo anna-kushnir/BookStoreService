@@ -10,7 +10,24 @@
 <div th:replace="~{fragments/layout :: navbar}"></div>
 
 <h2 th:text="#{book.header.all}">All Books</h2>
-<a sec:authorize="hasRole('EMPLOYEE')" class="btn btn-base add-item-btn" th:href="@{/books/add}" th:text="#{book.add}">Add New Book</a>
+
+<div class="filter-panel">
+    <form class="filter-form" th:action="@{/books}" method="get">
+        <input type="hidden" name="page" value="0" />
+        <input class="search-field" type="text" name="keyword" th:value="${keyword}"
+               th:placeholder="#{book.search.placeholder}" />
+
+        <select name="sort" style="padding: 5px">
+            <option value="asc" th:selected="${sort == 'asc'}" th:text="#{book.sort.asc}"></option>
+            <option value="desc" th:selected="${sort == 'desc'}" th:text="#{book.sort.desc}"></option>
+        </select>
+
+        <button type="submit" class="btn btn-safe" th:text="#{book.search.submit}"></button>
+        <a th:href="@{/books}" class="btn btn-base" th:text="#{book.search.cancel}"></a>
+    </form>
+</div>
+
+<a sec:authorize="hasAnyRole('ADMIN', 'EMPLOYEE')" class="btn btn-base add-item-btn" th:href="@{/books/add}" th:text="#{book.add}">Add New Book</a>
 
 <div th:if="${param.blockedError}" class="alert alert-danger" role="alert"
      th:text="#{client.blocked.error}"></div>
@@ -25,5 +42,20 @@
         </a>
     </li>
 </ul>
+
+<div th:if="${totalPages > 1}" class="pagination-panel">
+    <a class="previous-page" th:if="${currentPage > 0}"
+       th:href="@{/books(page=${currentPage - 1}, keyword=${keyword}, sort=${sort})}">&laquo;</a>
+
+    <span class="page" th:each="i : ${#numbers.sequence(0, totalPages - 1)}">
+        <span th:if="${currentPage == i}" th:text="${i + 1}" class="active-page">1</span>
+        <a th:if="${currentPage != i}"
+           th:href="@{/books(page=${i}, keyword=${keyword}, sort=${sort})}"
+           th:text="${i + 1}" class="non-active-page">1</a>
+    </span>
+
+    <a class="next-page" th:if="${currentPage < totalPages - 1}"
+       th:href="@{/books(page=${currentPage + 1}, keyword=${keyword}, sort=${sort})}">&raquo;</a>
+</div>
 </body>
 </html>

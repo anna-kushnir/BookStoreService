@@ -16,6 +16,7 @@
     <li th:each="order: ${orders}">
         <div class="item-container">
             <p><span th:text="#{common.order.date}">Order Date</span>: <span th:text="${#temporals.format(order.orderDate, 'dd MMMM yyyy HH:mm')}">-</span></p>
+            <p><span th:text="#{common.order.client}">Client Email</span>: <span th:text="${order.clientEmail}">-</span></p>
             <p><span th:text="#{common.order.price}">Total Price</span>: <span th:text="${order.price}">-</span>$</p>
 
             <p><span th:text="#{common.order.books}">Ordered Books</span>:</p>
