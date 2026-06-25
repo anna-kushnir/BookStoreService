@@ -18,4 +18,4 @@ spring:
     basename: messages/common,messages/book,messages/client,messages/employee
 
   profiles:
-    active: prod
+    active: test
