@@ -1,5 +1,6 @@
 package com.epam.rd.autocode.spring.project.conf;
 
+import com.epam.rd.autocode.spring.project.jwt.JwtAuthenticationFilter;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -42,14 +43,26 @@ public class SecurityConfig {
                 )
 
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/login", "/register", "/css/**", "/js/**", "/favicon.ico").permitAll()
+                        .requestMatchers("/", "/login", "/register", "/css/**", "/js/**", "/favicon.ico").permitAll()
 
-                        .requestMatchers(HttpMethod.GET, "/books", "/books/**").hasAnyRole("CUSTOMER", "EMPLOYEE", "ADMIN")
-                        .requestMatchers("/clients/{email}", "/employees/{email}").hasAnyRole("CUSTOMER", "EMPLOYEE", "ADMIN")
-                        .requestMatchers("/employees/**", "/orders/employee/**", "/orders/unconfirmed", "/books/add").hasAnyRole("EMPLOYEE", "ADMIN")
-                        .requestMatchers("/clients/{email}/basket/**", "/clients/{email}/delete").hasRole("CUSTOMER")
+                        .requestMatchers("/employees", "/employees/add", "/employees/*/delete").hasRole("ADMIN")
+                        .requestMatchers("/employees/*", "/employees/*/edit").hasAnyRole("EMPLOYEE", "ADMIN")
+
                         .requestMatchers(HttpMethod.POST, "/orders/confirm").hasAnyRole("EMPLOYEE", "ADMIN")
                         .requestMatchers(HttpMethod.POST, "/orders/checkout").hasRole("CUSTOMER")
+                        .requestMatchers("/orders/employee/**", "/orders/unconfirmed").hasAnyRole("EMPLOYEE", "ADMIN")
+                        .requestMatchers("/orders/client/**").hasRole("CUSTOMER")
+
+                        .requestMatchers("/books/add", "/books/*/edit", "/books/*/delete").hasAnyRole("EMPLOYEE", "ADMIN")
+                        .requestMatchers(HttpMethod.GET, "/books", "/books/**").hasAnyRole("CUSTOMER", "EMPLOYEE", "ADMIN")
+
+                        .requestMatchers("/clients").hasAnyRole("EMPLOYEE", "ADMIN")
+                        .requestMatchers(HttpMethod.POST, "/clients/*/block", "/clients/*/unblock").hasAnyRole("EMPLOYEE", "ADMIN")
+
+                        .requestMatchers("/clients/*/basket", "/clients/*/basket/**").hasRole("CUSTOMER")
+                        .requestMatchers(HttpMethod.POST, "/clients/*/delete").hasRole("CUSTOMER")
+
+                        .requestMatchers("/clients/*", "/clients/*/edit").hasAnyRole("CUSTOMER", "EMPLOYEE", "ADMIN")
 
                         .anyRequest().authenticated()
                 )

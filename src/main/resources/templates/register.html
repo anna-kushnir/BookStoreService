@@ -42,13 +42,15 @@
 
     <label for="password" th:text="#{common.login.password}">Password</label>
     <input id="password" th:field="*{password}" type="password"
-           minlength="6"
+           minlength="8"
            placeholder="********"
+           pattern="^(?=.*[0-9])(?=.*[a-z])(?=.*[A-Z])(?=.*[!@#$%^&*+=]).{8,}$"
            required
            class="custom-validated"
            th:errorclass="field-error"
            th:data-msg-required="#{common.user.password.notBlank}"
-           th:data-msg-too-short="#{common.user.password.size}" />
+           th:data-msg-too-short="#{common.user.password.pattern}"
+           th:data-msg-bad-format="#{common.user.password.pattern}" />
     <span class="validation-error" th:if="${#fields.hasErrors('password')}" th:errors="*{password}"></span>
 
     <input type="hidden" name="balance" value="0.00" />

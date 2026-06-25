@@ -22,7 +22,6 @@ public class EmployeeController {
     private final EmployeeService employeeService;
 
     @GetMapping
-    @PreAuthorize("hasRole('ADMIN')")
     public String getAllEmployees(@RequestParam(defaultValue = "0") int page,
                                   Model model) {
         Pageable pageable = PageRequest.of(page, 3);
@@ -34,14 +33,12 @@ public class EmployeeController {
     }
 
     @GetMapping("/add")
-    @PreAuthorize("hasRole('ADMIN')")
     public String addEmployeeForm(Model model) {
         model.addAttribute("employee", new EmployeeDTO());
         return "employees/add_employee";
     }
 
     @PostMapping("/add")
-    @PreAuthorize("hasRole('ADMIN')")
     public String processAddEmployee(@Valid @ModelAttribute("employee") EmployeeDTO employeeDTO,
                                      BindingResult bindingResult) {
         if (bindingResult.hasErrors()) {
@@ -58,7 +55,6 @@ public class EmployeeController {
     }
 
     @PostMapping("/{email}/delete")
-    @PreAuthorize("hasRole('ADMIN')")
     public String deleteEmployee(@PathVariable String email) {
         if (email.equals("john.doe@email.com")) {
             return "redirect:/employees?denied";

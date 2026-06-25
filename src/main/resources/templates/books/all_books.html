@@ -18,6 +18,7 @@
                th:placeholder="#{book.search.placeholder}" />
 
         <select name="sort" style="padding: 5px">
+            <option value="" th:selected="${sort == ''}" th:text="#{book.sort.none}"></option>
             <option value="asc" th:selected="${sort == 'asc'}" th:text="#{book.sort.asc}"></option>
             <option value="desc" th:selected="${sort == 'desc'}" th:text="#{book.sort.desc}"></option>
         </select>

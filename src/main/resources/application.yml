@@ -1,0 +1,21 @@
+server:
+  port: 8084
+  error:
+    include-stacktrace: never
+    include-exception: false
+    include-message: never
+
+spring:
+  web:
+    resources:
+      add-mappings: false
+
+  thymeleaf:
+    prefix: classpath:/templates/
+    suffix: .html
+
+  messages:
+    basename: messages/common,messages/book,messages/client,messages/employee
+
+  profiles:
+    active: prod

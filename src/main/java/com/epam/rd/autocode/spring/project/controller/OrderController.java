@@ -31,6 +31,7 @@ public class OrderController {
     }
 
     @GetMapping("/employee/{email}")
+    @PreAuthorize("#email == authentication.name")
     public String getOrdersByEmployee(@PathVariable String email, Model model) {
         model.addAttribute("orders", orderService.getOrdersByEmployee(email));
         model.addAttribute("employeeEmail", email);

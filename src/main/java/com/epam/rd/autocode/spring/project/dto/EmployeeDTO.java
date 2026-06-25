@@ -20,7 +20,8 @@ public class EmployeeDTO {
     private String email;
 
     @NotBlank(message = "{common.user.password.notBlank}")
-    @Size(min = 6, message = "{common.user.password.size}")
+    @Pattern(regexp = "^(?=.*[0-9])(?=.*[a-z])(?=.*[A-Z])(?=.*[!@#$%^&*+=]).{8,}$",
+            message = "{common.user.password.pattern}")
     private String password;
 
     @NotBlank(message = "{common.user.name.notBlank}")

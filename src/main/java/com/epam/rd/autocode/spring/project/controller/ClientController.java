@@ -26,7 +26,6 @@ public class ClientController {
     private final BasketService basketService;
 
     @GetMapping
-    @PreAuthorize("hasAnyRole('ADMIN', 'EMPLOYEE')")
     public String getAllClients(@RequestParam(defaultValue = "0") int page,
                                 Model model) {
         Pageable pageable = PageRequest.of(page, 3);
@@ -58,7 +57,7 @@ public class ClientController {
     }
 
     @PostMapping("/{email}/delete")
-    @PreAuthorize("hasRole('CUSTOMER') and #email == authentication.name")
+    @PreAuthorize("#email == authentication.name")
     public String deleteClient(@PathVariable String email) {
         clientService.deleteClientByEmail(email);
         basketService.clearBasket(email);
@@ -118,14 +117,12 @@ public class ClientController {
     // BLOCKING BY EMPLOYEES
 
     @PostMapping("/{email}/block")
-    @PreAuthorize("hasAnyRole('ADMIN', 'EMPLOYEE')")
     public String blockClient(@PathVariable String email) {
         clientService.blockClientByEmail(email);
         return "redirect:/clients/" + email;
     }
 
     @PostMapping("/{email}/unblock")
-    @PreAuthorize("hasAnyRole('ADMIN', 'EMPLOYEE')")
     public String unblockClient(@PathVariable String email) {
         clientService.unblockClientByEmail(email);
         return "redirect:/clients/" + email;
