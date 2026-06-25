@@ -102,9 +102,11 @@ public class OrderServiceImpl implements OrderService {
                         return item;
                     }).toList();
             order.setBookItems(items);
+
+            return modelMapper.map(orderRepository.save(order), OrderDTO.class);
         }
 
-        return modelMapper.map(orderRepository.save(order), OrderDTO.class);
+        throw new NotFoundException("There is no items in the basket to make an order");
     }
 
     @Override

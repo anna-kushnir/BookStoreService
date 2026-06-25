@@ -33,7 +33,7 @@ public class ClientServiceImplTest {
 
     @Mock private ClientRepository clientRepository;
     @Mock private EmployeeRepository employeeRepository;
-    @Mock private ModelMapper modelMapper = new ModelMapper();
+    @Mock private ModelMapper modelMapper;
     @Mock private BasketService basketService;
     @Mock private PasswordEncoder passwordEncoder;
 
